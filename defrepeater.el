@@ -88,6 +88,8 @@
 
 ;;;; Functions
 
+(defvar defrepeater-inhibit-warnings nil)
+
 ;;;###autoload
 (defmacro defrepeater (name-or-command &optional command)
   "Define NAME-OR-COMMAND as an interactive command which calls COMMAND repeatedly.
@@ -110,7 +112,8 @@ e.g. `defrepeater' may be used in a key-binding expression."
                             (s-word-wrap 80 (format "You may repeatedly press the last key of the sequence bound to this command to repeatedly call `%s'."
                                                     (cadr command))))))
     `(progn
-       (when (fboundp ',name)
+       (when (and (not defrepeater-inhibit-warnings)
+                  (fboundp ',name))
          (warn "Function is already defined: %s" ',name))
        (defun ,name ()
          ,docstring
