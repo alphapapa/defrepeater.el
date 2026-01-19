@@ -5,7 +5,7 @@
 ;; Author: Adam Porter <adam@alphapapa.net>
 ;; URL: http://github.com/alphapapa/defrepeater.el
 ;; Version: 1.0-pre
-;; Package-Requires: ((emacs "25.2") (s "1.12.0"))
+;; Package-Requires: ((emacs "25.2") (compat "28.1"))
 ;; Keywords: convenience
 
 ;;; Commentary:
@@ -84,7 +84,7 @@
 
 (require 'repeat)
 
-(require 's)
+(require 'compat)
 
 ;;;; Functions
 
@@ -107,8 +107,9 @@ e.g. `defrepeater' may be used in a key-binding expression."
          (command (or command name-or-command))
          (docstring (concat (format "Repeatedly call `%s'." (cadr command))
                             "\n\n"
-                            (s-word-wrap 80 (format "You may repeatedly press the last key of the sequence bound to this command to repeatedly call `%s'."
-                                                    (cadr command))))))
+                            (string-fill (format "You may repeatedly press the last key of the sequence bound to this command to repeatedly call `%s'."
+                                                 (cadr command))
+                                         80))))
     `(progn
        (when (fboundp ',name)
          (warn "Function is already defined: %s" ',name))
